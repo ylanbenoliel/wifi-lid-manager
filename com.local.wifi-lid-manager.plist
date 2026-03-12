@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.wifi-lid-manager</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/wifi-lid-manager</string>
+    </array>
+
+    <!-- Reinicia automaticamente se o processo morrer -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Inicia ao carregar o daemon -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- PATH para encontrar python3 e ferramentas do sistema -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/var/log/wifi-lid-manager.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/var/log/wifi-lid-manager.log</string>
+
+    <!-- Espera 5s antes de reiniciar em caso de crash -->
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+</dict>
+</plist>
